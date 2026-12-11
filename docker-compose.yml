@@ -1,0 +1,12 @@
+services:
+  urdu:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      PORT: 3000
+      DB_FILE: /app/data/urdu.db
+    ports:
+      - "127.0.0.1:3000:3000"   # tashqariga Nginx orqali chiqariladi
+    volumes:
+      - ./data:/app/data        # baza shu yerda saqlanadi, zaxira nusxa oling

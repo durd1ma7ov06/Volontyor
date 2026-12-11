@@ -1,0 +1,8 @@
+#!/bin/sh
+# Kunlik zaxira nusxa (cron: 0 3 * * * /opt/urdu-volontyor/deploy/backup.sh)
+set -e
+SRC=/opt/urdu-volontyor/data/urdu.db
+DST=/var/backups/urdu
+mkdir -p "$DST"
+sqlite3 "$SRC" ".backup '$DST/urdu-$(date +%F).db'"
+find "$DST" -name 'urdu-*.db' -mtime +30 -delete
